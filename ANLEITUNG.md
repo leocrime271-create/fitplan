@@ -1,16 +1,11 @@
 # FitPlan – so kommt die App auf dein iPhone
 
-## 1. App online stellen (einmalig)
+## 1. Deine App-Adresse
 
-Das iPhone braucht eine Internetadresse, unter der die App liegt. Zwei kostenlose Wege:
+**<https://leocrime271-create.github.io/fitplan/>**
 
-**A) GitHub Pages:** Claude kann das für dich machen, du bist am PC schon bei GitHub angemeldet.
-Danach hat die App eine feste Adresse wie `https://DEIN-NAME.github.io/fitplan/`.
-
-**B) Netlify Drop (selbst machen, ohne Programmierkenntnisse):**
-1. Am PC <https://app.netlify.com/drop> öffnen und kostenlos anmelden.
-2. Den ganzen Ordner `Fitness-App` in das Browserfenster ziehen.
-3. Netlify zeigt dir eine Adresse wie `https://irgendwas.netlify.app`.
+Die App liegt über GitHub Pages online. Der Code steht unter <https://github.com/leocrime271-create/fitplan>.
+Persönliche Daten stehen nicht im Code, die gibst du erst in der App ein.
 
 ## 2. Auf dem iPhone installieren
 
