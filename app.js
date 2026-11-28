@@ -3,7 +3,7 @@
    Läuft komplett im Browser. Alle Daten bleiben im localStorage dieses Geräts. */
 
 const STORE_KEY = 'fitplan.v1';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const $ = sel => document.querySelector(sel);
 
 /* ================= Datum ================= */
@@ -104,7 +104,7 @@ const IDEAS = [
 function defaultState() {
   return {
     version: 1, profile: null,
-    settings: { restSeconds: 90, sound: true },
+    settings: { restSeconds: 90, sound: true, autoBackup: true },
     days: {}, weights: [], pushups: [], seenBadges: [],
     lastBackup: null, snooze: {}, timer: null,
   };
@@ -122,6 +122,7 @@ function sanitize(s) {
     const r = +s.settings.restSeconds;
     if (r >= 15 && r <= 600) d.settings.restSeconds = r;
     d.settings.sound = s.settings.sound !== false;
+    d.settings.autoBackup = s.settings.autoBackup !== false;
   }
   if (s.days && typeof s.days === 'object') {
     for (const k of Object.keys(s.days)) if (ISO_RE.test(k) && s.days[k] && typeof s.days[k] === 'object') d.days[k] = s.days[k];
@@ -993,7 +994,8 @@ function renderMehr() {
   </section>
 
   <section class="card"><h2>💾 Backup</h2>
-    <p class="muted small mt8">Deine Daten sind nur auf diesem Gerät gespeichert. Speichere ab und zu ein Backup, z. B. in der Dateien-App oder in iCloud Drive.</p>
+    <p class="muted small mt8">Deine Daten werden bei jedem Tippen automatisch auf diesem Gerät gespeichert. Das Backup sichert sie zusätzlich, z. B. in der Dateien-App oder in iCloud Drive.</p>
+    <div class="srow"><span>Backup nach dem Wiegen<small class="muted" style="display:block;font-size:13px">Öffnet direkt das Fenster zum Sichern</small></span><button class="switch ${st.autoBackup ? 'on' : ''}" data-action="autobackup-toggle" role="switch" aria-checked="${st.autoBackup}" aria-label="Backup nach dem Wiegen"></button></div>
     <p class="small mt8">Letztes Backup: <b>${state.lastBackup ? fmtDay(state.lastBackup) : 'noch keins'}</b></p>
     <div class="btn-row"><button class="btn primary" data-action="export">Backup speichern</button><button class="btn" data-action="import">Backup laden</button></div>
     <input type="file" id="import-file" accept=".json,application/json" hidden>
@@ -1168,7 +1170,14 @@ function saveWeight(date, kg) {
   if (!(kg >= 30 && kg <= 300)) { toast('Bitte ein gültiges Gewicht eingeben (z. B. 105,2)'); return; }
   if (!ISO_RE.test(date) || date > todayISO()) { toast('Bitte ein gültiges Datum wählen'); return; }
   mutate(null, () => setEntry('weights', date, 'kg', Math.round(kg * 10) / 10));
-  toast('Gewicht gespeichert ✓');
+  // Fast automatisches Backup: direkt nach dem wöchentlichen Wiegen das Backup-Fenster öffnen.
+  // Muss noch im selben Tipp passieren, sonst blockiert iOS das Teilen-Fenster.
+  if (state.settings.autoBackup && state.lastBackup !== todayISO()) {
+    toast('Gewicht gespeichert ✓ – jetzt noch das Backup sichern');
+    exportData();
+  } else {
+    toast('Gewicht gespeichert ✓');
+  }
 }
 function savePush(date, n) {
   if (!(n >= 0 && n <= 500)) { toast('Bitte eine gültige Anzahl eingeben'); return; }
@@ -1285,6 +1294,7 @@ const actions = {
     save(); render();
   },
   'rest-set': D => { const v = Number(D.sec); if (v >= 15 && v <= 600) { state.settings.restSeconds = v; save(); render(); } },
+  'autobackup-toggle': () => { state.settings.autoBackup = !state.settings.autoBackup; save(); render(); },
   'sound-toggle': () => { state.settings.sound = !state.settings.sound; save(); render(); if (state.settings.sound) beep(1); },
   export: () => exportData(),
   import: () => { const f = $('#import-file'); if (f) f.click(); },

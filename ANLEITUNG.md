@@ -17,9 +17,10 @@ Persönliche Daten stehen nicht im Code, die gibst du erst in der App ein.
 
 ## 3. Backup nicht vergessen
 
-Deine Daten liegen nur auf deinem iPhone. Wenn du die App löschst, sind sie weg.
-**Mehr → Backup speichern → „In Dateien sichern“**, am besten alle 2–3 Wochen.
-Die App erinnert dich daran. Mit **Backup laden** holst du die Daten zurück, auch auf ein neues Handy.
+Die App speichert bei jedem Tippen automatisch auf deinem iPhone. Wenn du die App löschst, sind die Daten aber weg.
+Deshalb öffnet sich **direkt nach dem wöchentlichen Wiegen** das Backup-Fenster. Tippe dort auf **„In Dateien sichern“**, fertig.
+Du kannst das unter **Mehr → Backup** ausschalten oder jederzeit selbst ein Backup speichern.
+Mit **Backup laden** holst du die Daten zurück, auch auf ein neues Handy.
 
 ## 4. Updates
 
