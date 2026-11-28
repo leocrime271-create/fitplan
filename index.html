@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e11">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FitPlan">
+  <meta name="format-detection" content="telephone=no">
+  <title>FitPlan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="view"></main>
+
+  <div id="timerbar" hidden></div>
+
+  <nav id="tabbar" aria-label="Navigation">
+    <button class="tab active" data-action="tab" data-tab="heute">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+      <span>Heute</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="essen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.2c-1.5-1.2-3.3-1.6-5-.8C4.6 7.5 4 10.6 5 13.7c1 3.2 3.3 6.3 5.4 6.3.7 0 1-.4 1.6-.4s.9.4 1.6.4c2.1 0 4.4-3.1 5.4-6.3 1-3.1.4-6.2-2-7.3-1.7-.8-3.5-.4-5 .8z"/><path d="M12 7.2c0-2 1-3.6 3-4.2"/></svg>
+      <span>Essen</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="fortschritt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3.5 6.5-6.5"/><path d="M15 8h4.5v4.5"/></svg>
+      <span>Fortschritt</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="mehr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8.5M18.5 7H20M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>
+      <span>Mehr</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
